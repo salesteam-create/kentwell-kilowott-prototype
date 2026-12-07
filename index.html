@@ -14,12 +14,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- IvyPresto Display + Degular Text are Adobe Fonts (Typekit), the same families kentwell.co.uk uses.
-     To switch the prototype onto the real thing: create a Web Project at fonts.adobe.com containing
-     ivypresto-display and degular-text, add this site's domain to it, then uncomment the line below
-     and replace XXXXXXX with the kit id. Bodoni Moda / Figtree stay as the automatic fallback. -->
-<!-- <link rel="stylesheet" href="https://use.typekit.net/XXXXXXX.css"> -->
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Figtree:ital,wght@0,300..600;1,400&display=swap" rel="stylesheet">
+<!-- Google Sans Flex: one variable family for the whole page, free and self-serving from Google Fonts,
+     so there is no Adobe kit to license or domain-restrict. Weight 100-1000 and width 75-125 give all the
+     hierarchy the page needs. The family has no italic face, which is deliberate: the page uses none. -->
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wdth,wght@75..125,100..1000&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.replace('no-js','js');</script>
 </head>
@@ -36,7 +34,7 @@
         <rect x="0" y="0" width="100%" height="100%" fill="#fff"></rect>
         <text id="entryWord" x="50%" y="50%" fill="#000" fill-opacity="0"
               text-anchor="middle" dominant-baseline="central"
-              font-family="Bodoni Moda, Didot, serif" letter-spacing="0.02em">KENTWELL</text>
+              font-family="Google Sans Flex, Helvetica Neue, Arial, sans-serif" letter-spacing="0.02em">KENTWELL</text>
       </mask>
     </defs>
     <rect x="0" y="0" width="100%" height="100%" fill="#2A0A0A" mask="url(#entryMask)"></rect>
@@ -85,7 +83,7 @@
     <img class="hero__badge" src="assets/img/award.webp" alt="Historic Houses Garden of the Year Award, Judges' Choice 2026" width="414" height="331" loading="lazy">
     <div class="hero__inner">
       <p class="eyebrow" data-fade>Kentwell Hall &middot; Long Melford, Suffolk</p>
-      <h1 class="display" data-split>Five centuries,<br><em>still lived in</em></h1>
+      <h1 class="display" data-split>Five centuries,<br>still lived in</h1>
       <p class="hero__sub" data-fade>One of the finest moated Tudor houses in England, set in over 25 acres of
         award-winning gardens, parkland and historic buildings. A family home, not a roped-off museum.</p>
       <div class="hero__ctas" data-fade>
@@ -108,6 +106,8 @@
   <!-- Moments: five centuries -->
   <section class="moments" id="history" aria-label="The history of Kentwell">
     <div class="moments__pin" data-moments>
+      <p class="moments__bg" data-moment-bg aria-hidden="true">1085</p>
+
       <div class="moments__intro">
         <p class="chapter">Chapter one</p>
         <h2 class="moments__title">Five centuries<br>in five frames</h2>
@@ -115,45 +115,52 @@
           visible in the brickwork, the glass and the gardens.</p>
       </div>
 
-      <div class="moment">
-        <figure class="moment__img" data-moment-img><img src="assets/img/moat-house.webp" alt="The Moat House rising from the water" loading="lazy"></figure>
-        <div class="moment__cap" data-moment-cap>
-            <b class="year">1085</b>
-            <h3>Named in Domesday</h3>
-            <p>Kentwell appears in the Domesday Book as an established manor beside the Stour, five hundred years before the house you see today.</p>
-        </div>
-      </div>
-      <div class="moment">
-        <figure class="moment__img" data-moment-img><img src="assets/img/hero-hall.webp" alt="The redbrick Tudor hall across the moat" loading="lazy"></figure>
-        <div class="moment__cap" data-moment-cap>
-            <b class="year">1500s</b>
-            <h3>The Tudor house</h3>
-            <p>The Clopton family raise a mellow redbrick hall inside the moat. Structurally, that is still the house standing now.</p>
-        </div>
-      </div>
-      <div class="moment">
-        <figure class="moment__img" data-moment-img><img src="assets/img/house-dining.webp" alt="The main dining room" loading="lazy"></figure>
-        <div class="moment__cap" data-moment-cap>
-            <b class="year">1800s</b>
-            <h3>Gothick and classical</h3>
-            <p>Later owners layer impressive Gothick and classical alterations over Tudor brick, along with early armorial glass and historic tapestries.</p>
-        </div>
-      </div>
-      <div class="moment">
-        <figure class="moment__img" data-moment-img><img src="assets/img/gardens-door.webp" alt="A doorway in the walled garden" loading="lazy"></figure>
-        <div class="moment__cap" data-moment-cap>
-            <b class="year">1971</b>
-            <h3>Brought back</h3>
-            <p>A family takes on a house in decline and begins a restoration that has never really finished. Some of the improvements are more idiosyncratic than others.</p>
-        </div>
-      </div>
-      <div class="moment">
-        <figure class="moment__img" data-moment-img><img src="assets/img/g-gossip.webp" alt="Costumed Tudors in conversation" loading="lazy"></figure>
-        <div class="moment__cap" data-moment-cap>
-            <b class="year">Today</b>
-            <h3>Still a family home</h3>
-            <p>Open to visitors for over fifty years, and still lived in. Tudor portraits on the walls, lambs in the paddocks, and the clock turned back several times a year.</p>
-        </div>
+      <div class="moments__stage" data-moment-stage>
+        <article class="mcard" data-mcard>
+          <figure class="mcard__img"><img src="assets/img/moat-house.webp" alt="The Moat House rising from the water" loading="lazy"></figure>
+          <div class="mcard__body">
+            <p class="mcard__year">1085</p>
+            <h3 class="mcard__title">Named in Domesday</h3>
+            <p class="mcard__text">Kentwell appears in the Domesday Book as an established manor beside the Stour, five hundred years before the house you see today.</p>
+            <span class="mcard__num" aria-hidden="true">01</span>
+          </div>
+        </article>
+        <article class="mcard" data-mcard>
+          <figure class="mcard__img"><img src="assets/img/hero-hall.webp" alt="The redbrick Tudor hall across the moat" loading="lazy"></figure>
+          <div class="mcard__body">
+            <p class="mcard__year">1500s</p>
+            <h3 class="mcard__title">The Tudor house</h3>
+            <p class="mcard__text">The Clopton family raise a mellow redbrick hall inside the moat. Structurally, that is still the house standing now.</p>
+            <span class="mcard__num" aria-hidden="true">02</span>
+          </div>
+        </article>
+        <article class="mcard" data-mcard>
+          <figure class="mcard__img"><img src="assets/img/house-dining.webp" alt="The main dining room" loading="lazy"></figure>
+          <div class="mcard__body">
+            <p class="mcard__year">1800s</p>
+            <h3 class="mcard__title">Gothick and classical</h3>
+            <p class="mcard__text">Later owners layer impressive Gothick and classical alterations over Tudor brick, along with early armorial glass and historic tapestries.</p>
+            <span class="mcard__num" aria-hidden="true">03</span>
+          </div>
+        </article>
+        <article class="mcard" data-mcard>
+          <figure class="mcard__img"><img src="assets/img/gardens-door.webp" alt="A doorway in the walled garden" loading="lazy"></figure>
+          <div class="mcard__body">
+            <p class="mcard__year">1971</p>
+            <h3 class="mcard__title">Brought back</h3>
+            <p class="mcard__text">A family takes on a house in decline and begins a restoration that has never really finished. Some of the improvements are more idiosyncratic than others.</p>
+            <span class="mcard__num" aria-hidden="true">04</span>
+          </div>
+        </article>
+        <article class="mcard" data-mcard>
+          <figure class="mcard__img"><img src="assets/img/g-gossip.webp" alt="Costumed Tudors in conversation" loading="lazy"></figure>
+          <div class="mcard__body">
+            <p class="mcard__year">Today</p>
+            <h3 class="mcard__title">Still a family home</h3>
+            <p class="mcard__text">Open to visitors for over fifty years, and still lived in. Tudor portraits on the walls, lambs in the paddocks, and the clock turned back several times a year.</p>
+            <span class="mcard__num" aria-hidden="true">05</span>
+          </div>
+        </article>
       </div>
 
       <div class="moments__count"><span data-moment-n>01</span><i><b data-moment-bar></b></i><span>05</span></div>
@@ -166,7 +173,7 @@
       <p class="chapter float__label">Living history</p>
       <h2 class="float__type" data-split>
         <span class="ft-line">Step back</span>
-        <span class="ft-line">in <em>time</em></span>
+        <span class="ft-line">in time</span>
       </h2>
       <div class="float__objs">
         <figure class="obj obj--1" data-obj="0.9"><img src="assets/img/g-kitchen.webp" alt="A Tudor kitchen at work" loading="lazy"></figure>
@@ -186,7 +193,7 @@
     <div class="programme__head">
       <div>
         <p class="chapter">Chapter two</p>
-        <h2 class="h2" data-split>What&rsquo;s <em>on</em></h2>
+        <h2 class="h2" data-split>What&rsquo;s on</h2>
       </div>
       <p class="body-l">Fourteen ways in. Some are full re-creations with hundreds of costumed historians.
         Some are simply a quiet weekday walk through the gardens.</p>
@@ -334,7 +341,7 @@
     </div>
     <div class="spotlight__content" data-spot-content>
       <p class="chapter">An unrivalled experience</p>
-      <h2 class="h2">Re-creation <em>events</em></h2>
+      <h2 class="h2">Re-creation events</h2>
       <p>Kentwell&rsquo;s living history re-creations are unique. They offer a scale and depth unmatched anywhere,
         giving total immersion in the sights, sounds and smells of the past.</p>
       <a class="btn btn--light" href="#whats-on">See the calendar
@@ -354,7 +361,7 @@
       </div>
       <div class="makers__text">
         <p class="chapter">Chapter three</p>
-        <h2 class="h2" data-split>The people who<br>become <em>Tudors</em></h2>
+        <h2 class="h2" data-split>The people who<br>become Tudors</h2>
         <p class="body-l">Hundreds of them. Cooks, brewers, dyers, smiths, musicians, gentry and the meanest of
           lesser sorts, each one researched down to the stitching. They do not perform at you. They get on
           with the day, and you walk into the middle of it.</p>
@@ -378,7 +385,7 @@
 
         <div class="gallery__intro">
           <p class="chapter">Chapter four</p>
-          <h2 class="h2">Walk <em>through</em> it</h2>
+          <h2 class="h2">Walk through it</h2>
           <p class="gallery__lead">Keep scrolling. The long wall moves past you, one picture at a time,
             the way it would if you were walking it.</p>
           <span class="gallery__hint">Walk the wall</span>
@@ -443,7 +450,7 @@
     <div class="deck__pin" data-deck>
       <div class="deck__head">
         <p class="chapter" style="justify-content:center">Chapter five</p>
-        <h2 class="deck__title">The <em>estate</em></h2>
+        <h2 class="deck__title">The estate</h2>
       </div>
       <ul class="deck__stage" data-deck-stage>
         <li class="swatch"><img src="assets/img/house-dining.webp" alt="The house" loading="lazy"><span class="swatch__tag"><b>The House</b>Tudor, Gothick and classical</span></li>
@@ -463,18 +470,45 @@
     <div class="visit__inner">
       <div class="visit__head">
         <p class="chapter">Chapter six</p>
-        <h2 class="h2" data-split>Plan your <em>visit</em></h2>
+        <h2 class="h2" data-split>Plan your visit</h2>
       </div>
       <p class="visit__note">Kentwell is a working family home and a working farm. Opening varies by season,
         so check the calendar before you travel.</p>
 
       <div class="visit__card">
         <div class="visit__details">
-          <dl class="facts">
-            <div><dt>Opening</dt><dd>Event days &amp; selected weekdays<small>See What&rsquo;s On for the full calendar</small></dd></div>
-            <div><dt>Where</dt><dd>Long Melford, Suffolk<small>CO10 9BA</small></dd></div>
-            <div><dt>Tickets</dt><dd>Book online in advance<small>Memberships and group bookings available</small></dd></div>
-            <div><dt>Good to know</dt><dd>Outdoors in all weathers<small>Sensible shoes, and check the weather page</small></dd></div>
+          <div class="hours">
+            <p class="hours__label">Typical opening</p>
+            <p class="hours__time">10.30am &ndash; 5pm</p>
+            <p class="hours__note">The house closes earlier than the gardens, usually around 4pm.
+              Times change event by event, so check What&rsquo;s On before you travel.</p>
+          </div>
+
+          <dl class="info">
+            <div>
+              <dt>Getting here</dt>
+              <dd>Long Melford, Sudbury, Suffolk CO10 9BA. Free parking on site.</dd>
+            </div>
+            <div>
+              <dt>Tickets</dt>
+              <dd>Book online. Tickets bought at the gate cost &pound;2 more per person.</dd>
+            </div>
+            <div>
+              <dt>Tearoom</dt>
+              <dd>Open until 15 minutes before closing.</dd>
+            </div>
+            <div>
+              <dt>Dogs</dt>
+              <dd>Guide dogs only. No other dogs in the grounds.</dd>
+            </div>
+            <div>
+              <dt>Access</dt>
+              <dd>Most of the gardens suit a wheelchair in dry weather, less so after rain.</dd>
+            </div>
+            <div>
+              <dt>What to wear</dt>
+              <dd>Much of the visit is outdoors. Sensible shoes, and dress for the day.</dd>
+            </div>
           </dl>
           <div class="visit__ctas">
             <a class="btn" href="#whats-on">Book tickets
@@ -490,7 +524,14 @@
         <div class="visit__map">
           <iframe title="Map showing Kentwell Hall, Long Melford" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
             src="https://www.google.com/maps?q=Kentwell%20Hall%2C%20Long%20Melford%2C%20CO10%209BA&output=embed"></iframe>
-          <span class="visit__map-label">Long Melford, Suffolk</span>
+          <div class="visit__pin">
+            <p class="visit__pin-label">Find us</p>
+            <p class="visit__pin-addr">Kentwell Hall<br>Long Melford, Sudbury<br>Suffolk CO10 9BA</p>
+            <a class="visit__pin-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kentwell+Hall+Long+Melford+CO10+9BA"
+               target="_blank" rel="noopener">Get directions
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -517,7 +558,7 @@
 <footer class="footer">
   <div class="footer__bgword" aria-hidden="true">Kentwell</div>
   <div class="footer__inner">
-    <p class="footer__line" data-split>Come and step <em>back in time</em></p>
+    <p class="footer__line" data-split>Come and step back in time</p>
 
     <div class="footer__cols">
       <div class="footer__col">

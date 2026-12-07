@@ -32,27 +32,27 @@ becomes one long black tunnel.
 
 ### Typography
 
-Kentwell serves **IvyPresto Display** and **Degular Text** through Adobe Fonts (Typekit),
-bundled with their Squarespace plan. Adobe Fonts kits are domain-restricted, so their kit
-cannot be reused here and the font files cannot be self-hosted.
-
-The CSS already asks for the real families first:
+The whole page is set in **Google Sans Flex**, a free variable family from Google Fonts.
+One family, one stylesheet request, no licence to buy and no domain-restricted kit.
 
 ```css
---display: "ivypresto-display", "Bodoni Moda", "Didot", "Times New Roman", serif;
---text:    "degular-text", "Figtree", "Helvetica Neue", Arial, sans-serif;
+--display: "Google Sans Flex", "Helvetica Neue", Arial, sans-serif;
+--text:    "Google Sans Flex", "Helvetica Neue", Arial, sans-serif;
 ```
 
-Bodoni Moda and Figtree are the free stand-ins that render until a kit is linked.
-To switch onto the real fonts:
+It is loaded with the weight axis at `100..1000` and the width axis at `75..125`, so all
+the hierarchy on the page comes from one file. Display type runs at weight 500 and a
+slightly condensed width; body copy at 400.
 
-1. At [fonts.adobe.com](https://fonts.adobe.com) create a **Web Project** containing
-   `ivypresto-display` and `degular-text`. This needs a paid Creative Cloud plan.
-2. Add the domain the prototype is served from, for example `salesteam-create.github.io`.
-3. In `index.html`, uncomment the Typekit line and replace `XXXXXXX` with the kit id.
+The family ships **no italic face**, which suits the design: headings are a single weight
+and a single colour, with no italic accents anywhere.
 
-Nothing else changes. If the kit fails to load the page falls back to the Google pair
-automatically.
+Kentwell's live site uses IvyPresto Display and Degular Text through Adobe Fonts. Those
+kits are domain-restricted and cannot be reused here, which is why this prototype does not
+depend on them. If you later want that pairing, create a Web Project at
+[fonts.adobe.com](https://fonts.adobe.com) containing `ivypresto-display` and
+`degular-text`, add the serving domain to it, link the kit in `index.html`, and point
+`--display` at `"ivypresto-display"`. Nothing else needs to change.
 
 ## The scroll chapters
 

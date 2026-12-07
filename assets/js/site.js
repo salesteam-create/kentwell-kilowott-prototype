@@ -207,42 +207,69 @@
     var pin = document.querySelector('[data-moments]');
     if (!pin || window.innerWidth < 1100) return;
 
-    var imgs = Array.prototype.slice.call(pin.querySelectorAll('[data-moment-img]'));
-    var caps = Array.prototype.slice.call(pin.querySelectorAll('[data-moment-cap]'));
+    var cards = Array.prototype.slice.call(pin.querySelectorAll('[data-mcard]'));
+    var bg = pin.querySelector('[data-moment-bg]');
     var bar = pin.querySelector('[data-moment-bar]');
     var num = pin.querySelector('[data-moment-n]');
-    var n = imgs.length;
+    var n = cards.length;
     if (!n) return;
 
-    var IN = { left: '68vw', top: '76vh', width: '9vw', height: '11vw', opacity: 0 };
-    var MID = { left: '33vw', top: '11vh', width: '41vw', height: '64vh', opacity: 1 };
-    var OUT = { left: '5vw', top: '80vh', width: '7vw', height: '9vw', opacity: 0 };
+    // Settled tilt per card, alternating, so the finished pile looks hand-stacked
+    // rather than machine-aligned. Entry tilt is larger and in the same direction.
+    var REST = [-1.7, 1.3, -1.1, 1.8, -0.9];
+    function rest(i) { return REST[i % REST.length]; }
 
-    gsap.set(imgs, IN);
-    gsap.set(caps, { opacity: 0, y: 28, left: '77vw', top: '20vh' });
+    cards.forEach(function (c, i) {
+      c.style.zIndex = String(i + 1);
+      if (i === 0) {
+        gsap.set(c, { yPercent: 0, rotate: rest(0), scale: 1 });
+      } else {
+        // Off the bottom of the stage, tipped, ready to be dealt onto the pile.
+        gsap.set(c, { yPercent: 122, rotate: rest(i) * 4.2, scale: 1.015 });
+      }
+    });
 
     var tl = gsap.timeline({
       scrollTrigger: {
-        trigger: pin, start: 'top top', end: '+=' + (n * 110) + '%',
-        pin: true, scrub: 0.6, anticipatePin: 1,
-        invalidateOnRefresh: true
+        trigger: pin, start: 'top top', end: '+=' + (n * 92) + '%',
+        pin: true, scrub: 0.65, anticipatePin: 1, invalidateOnRefresh: true
       }
     });
 
-    imgs.forEach(function (img, i) {
-      var cap = caps[i];
-      var at = i * 1;
-      tl.to(img, { left: MID.left, top: MID.top, width: MID.width, height: MID.height, opacity: 1, duration: 0.55, ease: 'power2.out' }, at)
-        .to(cap, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, at + 0.12);
-
-      if (i < n - 1) {
-        tl.to(cap, { opacity: 0, y: -24, duration: 0.3, ease: 'power2.in' }, at + 0.68)
-          .to(img, { left: OUT.left, top: OUT.top, width: OUT.width, height: OUT.height, opacity: 0, duration: 0.45, ease: 'power2.in' }, at + 0.62);
-      }
+    // The backdrop reads the era off the card that is currently on top.
+    var years = cards.map(function (c) {
+      var y = c.querySelector('.mcard__year');
+      return y ? y.textContent.trim() : '';
     });
+    if (bg) bg.textContent = years[0];
+
+    for (var i = 1; i < n; i++) {
+      var at = i - 1;
+      // The card already on top sinks back a touch, so the incoming one reads as landing on it.
+      tl.to(cards[i - 1], {
+        yPercent: -3.2, scale: 0.955, rotate: rest(i - 1) * 0.45,
+        duration: 0.85, ease: 'power2.inOut'
+      }, at);
+      tl.to(cards[i], {
+        yPercent: 0, rotate: rest(i), scale: 1,
+        duration: 0.85, ease: 'power3.out'
+      }, at);
+
+      // Swap the backdrop era under cover of its own fade, both scrub directions.
+      if (bg) {
+        (function (prev, next) {
+          tl.to(bg, { opacity: 0, duration: 0.3, ease: 'power1.in' }, at + 0.1)
+            .add(function () { bg.textContent = tl.scrollTrigger && tl.scrollTrigger.direction < 0 ? prev : next; })
+            .to(bg, { opacity: 1, duration: 0.4, ease: 'power1.out' });
+        })(years[i - 1], years[i]);
+      }
+    }
+
+    // A slow drift the whole way, so the backdrop never feels pinned in place.
+    if (bg) tl.to(bg, { yPercent: -8, ease: 'none', duration: Math.max(1, n - 1) }, 0);
 
     ScrollTrigger.create({
-      trigger: pin, start: 'top top', end: '+=' + (n * 110) + '%', scrub: true,
+      trigger: pin, start: 'top top', end: '+=' + (n * 92) + '%', scrub: true,
       onUpdate: function (self) {
         if (bar) bar.style.transform = 'scaleX(' + Math.max(0.06, self.progress).toFixed(3) + ')';
         if (num) {
@@ -448,7 +475,7 @@
   // Everything the pinned chapters write inline. Cleared before a rebuild so the
   // stacked stylesheet is not fighting leftover inline transforms.
   var PINNED_TARGETS = [
-    '[data-moment-img]', '[data-moment-cap]', '[data-moment-bar]', '[data-obj]',
+    '[data-mcard]', '[data-moment-bg]', '[data-moment-bar]', '[data-obj]',
     '[data-prog-track]', '[data-prog-bar]',
     '[data-spot-media]', '[data-spot-shade]', '[data-spot-content]', '[data-spot-label]',
     '[data-wall-track]', '[data-wall-bar]',
