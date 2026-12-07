@@ -154,21 +154,27 @@
   /* ---------- Generic reveals ---------- */
   function genericReveals() {
     document.querySelectorAll('[data-split]').forEach(function (el) {
+      if (el.dataset.revealed) return;          // already on screen: leave it alone
       var lines = splitLines(el);
       gsap.set(lines, { yPercent: 110 });
       ScrollTrigger.create({
         trigger: el, start: 'top 88%', once: true,
         onEnter: function () {
+          el.dataset.revealed = '1';
           gsap.to(lines, { yPercent: 0, duration: 1.1, ease: 'power3.out', stagger: 0.09 });
         }
       });
     });
 
     document.querySelectorAll('[data-fade]').forEach(function (el) {
+      if (el.dataset.revealed) return;
       gsap.set(el, { y: 26, opacity: 0 });
       ScrollTrigger.create({
         trigger: el, start: 'top 90%', once: true,
-        onEnter: function () { gsap.to(el, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out' }); }
+        onEnter: function () {
+          el.dataset.revealed = '1';
+          gsap.to(el, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out' });
+        }
       });
     });
   }
@@ -199,7 +205,7 @@
   /* ---------- Moments: the pinned century sequence ---------- */
   function moments() {
     var pin = document.querySelector('[data-moments]');
-    if (!pin || window.innerWidth <= 860) return;
+    if (!pin || window.innerWidth < 1100) return;
 
     var imgs = Array.prototype.slice.call(pin.querySelectorAll('[data-moment-img]'));
     var caps = Array.prototype.slice.call(pin.querySelectorAll('[data-moment-cap]'));
@@ -250,7 +256,7 @@
   /* ---------- Float: drifting vignettes ---------- */
   function floatObjs() {
     var pin = document.querySelector('[data-float]');
-    if (!pin || window.innerWidth <= 860) return;
+    if (!pin || window.innerWidth < 1100) return;
 
     pin.querySelectorAll('[data-obj]').forEach(function (el, i) {
       var f = parseFloat(el.dataset.obj) || 1;
@@ -269,7 +275,7 @@
     var pin = document.querySelector('[data-prog]');
     var track = document.querySelector('[data-prog-track]');
     var bar = document.querySelector('[data-prog-bar]');
-    if (!pin || !track || window.innerWidth <= 860) return;
+    if (!pin || !track || window.innerWidth < 1100) return;
 
     var distance = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
 
@@ -312,7 +318,7 @@
   function wall() {
     var pin = document.querySelector('[data-wall]');
     var track = document.querySelector('[data-wall-track]');
-    if (!pin || !track || window.innerWidth <= 860) return;
+    if (!pin || !track || window.innerWidth < 1100) return;
 
     var hung = Array.prototype.slice.call(track.querySelectorAll('[data-hung]'));
     var nEl = pin.querySelector('[data-wall-n]');
@@ -377,7 +383,7 @@
   function deck() {
     var pin = document.querySelector('[data-deck]');
     var stage = document.querySelector('[data-deck-stage]');
-    if (!pin || !stage || window.innerWidth <= 860) return;
+    if (!pin || !stage || window.innerWidth < 1100) return;
 
     var cards = Array.prototype.slice.call(stage.querySelectorAll('.swatch'));
     var n = cards.length;
@@ -438,18 +444,37 @@
   }
 
   /* ---------- Boot ---------- */
+
+  // Everything the pinned chapters write inline. Cleared before a rebuild so the
+  // stacked stylesheet is not fighting leftover inline transforms.
+  var PINNED_TARGETS = [
+    '[data-moment-img]', '[data-moment-cap]', '[data-moment-bar]', '[data-obj]',
+    '[data-prog-track]', '[data-prog-bar]',
+    '[data-spot-media]', '[data-spot-shade]', '[data-spot-content]', '[data-spot-label]',
+    '[data-wall-track]', '[data-wall-bar]',
+    '[data-deck-stage]', '.swatch'
+  ].join(',');
+
   function build() {
     genericReveals();
     hero();
     ribbon();
+    quote();
     moments();
     floatObjs();
     programme();
     spotlight();
     wall();
-    quote();
     deck();
     ScrollTrigger.refresh();
+  }
+
+  function rebuild() {
+    ScrollTrigger.getAll().forEach(function (st) { st.kill(true); });
+    gsap.killTweensOf(PINNED_TARGETS);
+    gsap.set(PINNED_TARGETS, { clearProps: 'all' });
+    document.querySelectorAll('.hung.is-lit').forEach(function (el) { el.classList.remove('is-lit'); });
+    build();
   }
 
   function start() {
@@ -463,11 +488,24 @@
     window.addEventListener('load', start);
   }
 
-  // Rebuild pinned geometry on significant resize (orientation / width changes)
+  // Crossing the layout breakpoint swaps pinned chapters for stacked ones, so the
+  // pins must be torn down and rebuilt rather than merely remeasured. Everything
+  // else is a refresh. Debounced because resize fires continuously on a drag.
+  var wasNarrow = window.innerWidth < 1100;
   var lastW = window.innerWidth;
+  var t = null;
   window.addEventListener('resize', function () {
-    if (Math.abs(window.innerWidth - lastW) < 40) { ScrollTrigger.refresh(); return; }
-    lastW = window.innerWidth;
-    ScrollTrigger.refresh();
+    clearTimeout(t);
+    t = setTimeout(function () {
+      var narrow = window.innerWidth < 1100;
+      if (narrow !== wasNarrow) {
+        wasNarrow = narrow;
+        lastW = window.innerWidth;
+        rebuild();
+        return;
+      }
+      if (Math.abs(window.innerWidth - lastW) >= 40) lastW = window.innerWidth;
+      ScrollTrigger.refresh();
+    }, 180);
   });
 })();

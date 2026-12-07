@@ -348,7 +348,7 @@ em, .italic { font-style: italic; }
 
 .programme__pin { position: relative; overflow: hidden; }
 .programme__track { display: flex; align-items: flex-start; gap: clamp(20px, 2.2vw, 40px); padding: 0 var(--gutter); width: max-content; }
-@media (min-width: 861px) {
+@media (min-width: 1100px) {
   .programme__pin { height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 92px 0 96px; }
 }
 .card { position: relative; flex: none; width: clamp(240px, min(26vw, calc((100vh - 400px) * 0.82)), 420px); display: flex; flex-direction: column; }
@@ -626,14 +626,14 @@ em, .italic { font-style: italic; }
 
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1100px) {
+@media (max-width: 1099px) {
   .header__nav { display: none; }
   .header__burger { display: inline-flex; }
   .makers__portrait { grid-column: 1 / span 12; }
   .makers__text { grid-column: 1 / span 12; margin-top: 7vh; }
   .footer__col, .footer__sub { grid-column: span 6; }
 }
-@media (max-width: 860px) {
+@media (max-width: 1099px) {
   .header .btn { display: none; }
   .dock { display: flex; }
   .hero__badge { width: 86px; top: auto; bottom: 14vh; transform: none; }
@@ -721,7 +721,7 @@ em, .italic { font-style: italic; }
 }
 
 /* ---------- Mobile refinements ---------- */
-@media (max-width: 860px) {
+@media (max-width: 1099px) {
   /* Keep the hero headline legible over busy brickwork */
   .hero__media::after {
     background: linear-gradient(180deg, rgba(18,18,18,.72) 0%, rgba(18,18,18,.40) 30%, rgba(42,10,10,.78) 72%, rgba(18,18,18,.94) 100%);
@@ -737,7 +737,7 @@ em, .italic { font-style: italic; }
 }
 
 /* ---------- Gallery: small screens and no-motion ---------- */
-@media (max-width: 860px) {
+@media (max-width: 1099px) {
   .gallery__pin {
     height: auto; overflow-x: auto; overflow-y: hidden;
     -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory;
@@ -765,3 +765,36 @@ em, .italic { font-style: italic; }
 .rm .gallery__hud, .no-js .gallery__hud,
 .rm .gallery__hint, .no-js .gallery__hint { display: none; }
 .rm .gallery__pin::after, .no-js .gallery__pin::after { display: none; }
+
+/* ---------- Tablets and half-width windows (700-1099) ----------
+   The stacked layout above is built for a phone. At this width there is room
+   for two columns, so it should not read as a blown-up phone page. */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .moment { grid-template-columns: 1fr 1fr; gap: 4vw; align-items: center; }
+  .moment__cap { padding-right: 2vw; }
+
+  .card { width: 44vw; }
+  .hung { width: 44vw !important; }
+  .gallery__intro, .gallery__end { width: 56vw; }
+
+  .float__type { font-size: min(13vw, 17vh); }
+  .float__objs { grid-template-columns: repeat(3, 1fr); }
+
+  .deck__stage { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  .makers__grid { grid-template-columns: repeat(12, 1fr); }
+  .makers__portrait { grid-column: 1 / span 5; }
+  .makers__text { grid-column: 7 / span 6; margin-top: 0; }
+  .makers__craft { margin-top: 36px; }
+
+  .visit__card { grid-template-columns: 1.05fr .95fr; }
+  .visit__map { min-height: 100%; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts div:nth-child(odd) { padding-right: 20px; }
+  .facts div:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line-light); }
+
+  .days__row { grid-template-columns: repeat(6, 1fr); }
+
+  .footer__col, .footer__sub { grid-column: span 6; }
+  .footer__line { font-size: clamp(44px, 7.4vw, 92px); }
+}
