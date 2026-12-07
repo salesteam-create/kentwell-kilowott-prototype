@@ -4,7 +4,7 @@ A scroll-driven concept redesign of [kentwell.co.uk](https://www.kentwell.co.uk/
 single static page for GitHub Pages. No build step, no framework, no runtime dependency on a CDN.
 
 **This is a design concept. It is not affiliated with, commissioned by or endorsed by Kentwell Hall.**
-The page carries a `noindex` tag and a visible prototype marker.
+The page carries a `noindex` tag.
 
 ## What's here
 
@@ -32,14 +32,27 @@ becomes one long black tunnel.
 
 ### Typography
 
-Kentwell's live site uses **IvyPresto Display** and **Degular Text**, both commercial licences
-that cannot be self-hosted here. This prototype substitutes:
+Kentwell serves **IvyPresto Display** and **Degular Text** through Adobe Fonts (Typekit),
+bundled with their Squarespace plan. Adobe Fonts kits are domain-restricted, so their kit
+cannot be reused here and the font files cannot be self-hosted.
 
-- **Bodoni Moda** for display (nearest free match for IvyPresto's high-contrast serif)
-- **Figtree** for text (nearest free match for Degular)
+The CSS already asks for the real families first:
 
-Both load from Google Fonts. If the licences are available, swap the `--display` and `--text`
-custom properties in `assets/css/site.css` and change the font link in `index.html`.
+```css
+--display: "ivypresto-display", "Bodoni Moda", "Didot", "Times New Roman", serif;
+--text:    "degular-text", "Figtree", "Helvetica Neue", Arial, sans-serif;
+```
+
+Bodoni Moda and Figtree are the free stand-ins that render until a kit is linked.
+To switch onto the real fonts:
+
+1. At [fonts.adobe.com](https://fonts.adobe.com) create a **Web Project** containing
+   `ivypresto-display` and `degular-text`. This needs a paid Creative Cloud plan.
+2. Add the domain the prototype is served from, for example `salesteam-create.github.io`.
+3. In `index.html`, uncomment the Typekit line and replace `XXXXXXX` with the kit id.
+
+Nothing else changes. If the kit fails to load the page falls back to the Google pair
+automatically.
 
 ## The scroll chapters
 
@@ -50,9 +63,10 @@ custom properties in `assets/css/site.css` and change the font link in `index.ht
 5. **What's On** — fourteen events on a pinned horizontal scroll
 6. **Re-creation events** — `clip-path` opening from letterbox to full bleed
 7. **The people who become Tudors** — dark story panel
-8. **Walk through it** — 3D gallery corridor
+8. **Walk through it** — a pinned horizontal pan along a hung gallery wall; the picture
+   nearest the centre of the room lifts and lights while the rest stay in shadow
 9. **Paradise on earth** — word-by-word quotation reveal
-10. **The estate** — 3D card carousel
+10. **The estate** — six cards dealt from a stack into a readable arc
 11. **Plan your visit** — facts, map and the year at a glance
 12. **Footer** — newsletter and navigation
 
@@ -64,8 +78,8 @@ Every pinned chapter has a static layout. The page falls back to it when:
 - JavaScript is unavailable
 - GSAP fails to load
 
-Below 860px the pinned sequences become ordinary stacked sections and the horizontal
-events rail becomes a snap-scrolling carousel.
+Below 860px the pinned sequences become ordinary stacked sections, and the events rail
+and gallery wall become snap-scrolling carousels.
 
 ## Running it locally
 

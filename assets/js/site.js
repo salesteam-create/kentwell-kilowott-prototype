@@ -308,80 +308,57 @@
       .fromTo(content, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 0.65);
   }
 
-  /* ---------- Tunnel: 3D walk-through ---------- */
-  function tunnel() {
-    var pin = document.querySelector('[data-tunnel]');
-    var stage = document.querySelector('[data-tunnel-stage]');
-    if (!pin || !stage || window.innerWidth <= 860) return;
+  /* ---------- Gallery: pan along the wall ---------- */
+  function wall() {
+    var pin = document.querySelector('[data-wall]');
+    var track = document.querySelector('[data-wall-track]');
+    if (!pin || !track || window.innerWidth <= 860) return;
 
-    var title = stage.querySelector('[data-tunnel-title]');
-    var plates = Array.prototype.slice.call(stage.querySelectorAll('[data-plate]'));
-    var hud = pin.querySelector('[data-tunnel-hud]');
-    var capEl = pin.querySelector('[data-tunnel-cap]');
-    var subEl = pin.querySelector('[data-tunnel-sub]');
-    var nEl = pin.querySelector('[data-tunnel-n]');
-    var barEl = pin.querySelector('[data-tunnel-bar]');
-    if (!plates.length) return;
+    var hung = Array.prototype.slice.call(track.querySelectorAll('[data-hung]'));
+    var nEl = pin.querySelector('[data-wall-n]');
+    var barEl = pin.querySelector('[data-wall-bar]');
+    var lit = -1;
+    if (!hung.length) return;
 
-    var SP = 720;                  // z spacing between frames
-    var NEAR = 330;                // past the camera
-    var FAR = -SP * 1.9;           // appearing out of the dark
-    var layers = [title].concat(plates);
-    var current = -1;
+    var distance = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
 
-    function place(progress) {
-      var camera = progress * (plates.length + 0.8) * SP;
-
-      layers.forEach(function (layer, i) {
-        var baseZ = -i * SP;
-        var ez = baseZ + camera;
-        var x = 0, ry = 0, y = 0;
-
-        if (i > 0) {
-          var side = (i % 2 === 0) ? 1 : -1;
-          x = side * window.innerWidth * 0.33;
-          ry = -side * 26;
-          y = (i % 3 === 0) ? -window.innerHeight * 0.06 : window.innerHeight * 0.04;
-        }
-
-        var o = 0;
-        if (ez < NEAR && ez > FAR) {
-          o = 1;
-          if (ez > 40) o = 1 - (ez - 40) / (NEAR - 40);
-          else if (ez < FAR * 0.55) o = (ez - FAR) / (FAR * 0.55 - FAR);
-        }
-
-        layer.style.opacity = Math.max(0, Math.min(1, o)).toFixed(3);
-        layer.style.transform =
-          'translate(-50%, -50%) translate3d(' + x + 'px,' + y + 'px,' + ez + 'px) rotateY(' + ry + 'deg)';
-      });
-
-      // HUD follows whichever plate is nearest in front of the camera
+    // Light whichever picture is nearest the middle of the room
+    function updateLit(progress) {
+      var mid = window.innerWidth / 2;
       var best = -1, bestD = Infinity;
-      plates.forEach(function (p, i) {
-        var ez = -(i + 1) * SP + camera;
-        var d = Math.abs(ez + 120);
+      for (var i = 0; i < hung.length; i++) {
+        var r = hung[i].getBoundingClientRect();
+        var d = Math.abs((r.left + r.width / 2) - mid);
         if (d < bestD) { bestD = d; best = i; }
-      });
+      }
+      // only light it once it is genuinely in the room, not merely the closest
+      if (bestD > window.innerWidth * 0.42) best = -1;
 
-      if (hud) hud.style.opacity = progress > 0.06 && progress < 0.97 ? '1' : '0';
-      if (best !== current && best >= 0) {
-        current = best;
-        var p = plates[best];
-        if (capEl) capEl.textContent = p.dataset.cap || '';
-        if (subEl) subEl.textContent = p.dataset.sub || '';
-        if (nEl) nEl.textContent = String(best + 1).padStart(2, '0');
+      if (best !== lit) {
+        if (lit > -1) hung[lit].classList.remove('is-lit');
+        lit = best;
+        if (lit > -1) {
+          hung[lit].classList.add('is-lit');
+          if (nEl) nEl.textContent = String(lit + 1).padStart(2, '0');
+        }
       }
       if (barEl) barEl.style.transform = 'scaleX(' + progress.toFixed(3) + ')';
     }
 
-    place(0);
-
-    ScrollTrigger.create({
-      trigger: pin, start: 'top top', end: '+=' + ((plates.length + 1) * 85) + '%',
-      pin: true, scrub: 0.5, anticipatePin: 1, invalidateOnRefresh: true,
-      onUpdate: function (self) { place(self.progress); },
-      onRefresh: function (self) { place(self.progress); }
+    gsap.to(track, {
+      x: function () { return -distance(); },
+      ease: 'none',
+      onUpdate: function () {
+        var d = distance();
+        var x = gsap.getProperty(track, 'x') || 0;
+        updateLit(d ? Math.min(1, Math.max(0, -x / d)) : 0);
+      },
+      scrollTrigger: {
+        trigger: pin, start: 'top top',
+        end: function () { return '+=' + (distance() + window.innerHeight * 0.5); },
+        pin: true, scrub: 0.5, anticipatePin: 1, invalidateOnRefresh: true,
+        onRefresh: function () { updateLit(0); }
+      }
     });
   }
 
@@ -396,7 +373,7 @@
     });
   }
 
-  /* ---------- Deck: the estate carousel ---------- */
+  /* ---------- Deck: the estate, dealt out ---------- */
   function deck() {
     var pin = document.querySelector('[data-deck]');
     var stage = document.querySelector('[data-deck-stage]');
@@ -406,30 +383,54 @@
     var n = cards.length;
     if (!n) return;
 
-    var step = 360 / n;
+    var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
 
-    function radius() {
-      var cw = cards[0].getBoundingClientRect().width || 220;
-      return (cw / 2) / Math.tan(Math.PI / n) * 1.25;
+    // Each card deals a little after the one before it, so they land in sequence.
+    var LEAD = 0.055;                       // gap between one card starting and the next
+    var SPAN = 1 - LEAD * (n - 1);          // how long a single card takes
+
+    function geometry() {
+      // offsetWidth, not getBoundingClientRect: the latter includes the live rotation,
+      // which would inflate the step on every frame and push the outer cards off screen.
+      var cw = cards[0].offsetWidth || 200;
+      var gap = Math.min(window.innerWidth * 0.015, 22);
+      var stepX = cw + gap;
+      var spread = stepX * (n - 1) / 2;
+      var limit = window.innerWidth / 2 - cw * 0.80;   // room for the tilt overhang
+      return { stepX: stepX, spread: Math.max(0, Math.min(spread, limit)) };
     }
 
     function place(progress) {
-      var R = radius();
-      cards.forEach(function (card, i) {
-        var rot = i * step - progress * 360;
-        var rad = rot * Math.PI / 180;
-        var depth = Math.cos(rad);                 // 1 = front, -1 = back
-        card.style.transform = 'rotateY(' + rot + 'deg) translateZ(' + R + 'px)';
-        card.style.opacity = depth > 0.02 ? (0.4 + 0.6 * depth).toFixed(3) : '0';
-        card.style.zIndex = String(Math.round(depth * 100) + 200);
-      });
+      var g = geometry();
+      for (var i = 0; i < n; i++) {
+        var local = (progress - i * LEAD) / SPAN;
+        local = easeOut(Math.max(0, Math.min(1, local)));
+
+        // stacked start: a slightly untidy pile in the middle
+        var fromRot = (i - (n - 1) / 2) * 1.6;
+        var fromY = i * -1.5;
+
+        // dealt end: a shallow arc, centre cards riding higher than the outer ones
+        var t = (i - (n - 1) / 2) / ((n - 1) / 2);   // -1 .. 1
+        var toX = t * g.spread;
+        var toY = -26 + (t * t) * 54;
+        var toRot = t * 8;
+
+        var x = toX * local;
+        var y = fromY + (toY - fromY) * local;
+        var rot = fromRot + (toRot - fromRot) * local;
+        var scale = 0.94 + 0.06 * local;
+
+        cards[i].style.transform =
+          'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + scale.toFixed(3) + ')';
+        cards[i].style.zIndex = String(100 + i);
+      }
     }
 
-    gsap.set(stage, { rotateX: -5 });
     place(0);
 
     ScrollTrigger.create({
-      trigger: pin, start: 'top top', end: '+=' + (n * 70) + '%',
+      trigger: pin, start: 'top top', end: '+=' + (n * 48) + '%',
       pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true,
       onUpdate: function (self) { place(self.progress); },
       onRefresh: function (self) { place(self.progress); }
@@ -445,7 +446,7 @@
     floatObjs();
     programme();
     spotlight();
-    tunnel();
+    wall();
     quote();
     deck();
     ScrollTrigger.refresh();

@@ -14,6 +14,11 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- IvyPresto Display + Degular Text are Adobe Fonts (Typekit), the same families kentwell.co.uk uses.
+     To switch the prototype onto the real thing: create a Web Project at fonts.adobe.com containing
+     ivypresto-display and degular-text, add this site's domain to it, then uncomment the line below
+     and replace XXXXXXX with the kit id. Bodoni Moda / Figtree stay as the automatic fallback. -->
+<!-- <link rel="stylesheet" href="https://use.typekit.net/XXXXXXX.css"> -->
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Figtree:ital,wght@0,300..600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.replace('no-js','js');</script>
@@ -90,7 +95,6 @@
         <a class="btn btn--ghost" href="#visit">Plan your visit</a>
       </div>
     </div>
-    <p class="hero__scroll">Scroll</p>
   </section>
 
   <!-- Marquee -->
@@ -365,34 +369,62 @@
     </div>
   </section>
 
-  <!-- Tunnel: walk-through gallery -->
-  <section class="tunnel" aria-label="Gallery">
-    <div class="tunnel__pin" data-tunnel>
-      <div class="tunnel__glow" aria-hidden="true"></div>
-      <div class="tunnel__stage" data-tunnel-stage>
+  <!-- Gallery: pan along the wall -->
+  <section class="gallery" aria-label="Gallery">
+    <div class="gallery__pin" data-wall>
+      <div class="gallery__rail" aria-hidden="true"></div>
+      <div class="gallery__floor" aria-hidden="true"></div>
+      <div class="gallery__wall" data-wall-track>
 
-        <div class="tunnel__layer" data-tunnel-title>
-          <div class="tunnel__title">
-            <p class="chapter">Chapter four</p>
-            <h2 class="h2">Walk <em>through</em> it</h2>
-            <p class="tunnel__lead">Keep scrolling. The manor comes to you, one frame at a time.</p>
-            <span class="tunnel__hint">Scroll</span>
-          </div>
+        <div class="gallery__intro">
+          <p class="chapter">Chapter four</p>
+          <h2 class="h2">Walk <em>through</em> it</h2>
+          <p class="gallery__lead">Keep scrolling. The long wall moves past you, one picture at a time,
+            the way it would if you were walking it.</p>
+          <span class="gallery__hint">Walk the wall</span>
         </div>
 
-        <div class="tunnel__layer" data-plate data-cap="The great kitchen" data-sub="Bread, pottage and woodsmoke, all day"><figure class="plate"><div><img src="assets/img/g-kitchen.webp" alt="The great kitchen" loading="lazy"></div></figure></div>
-        <div class="tunnel__layer" data-plate data-cap="The stillroom" data-sub="Herbs, remedies and preserves"><figure class="plate"><div><img src="assets/img/g-herb.webp" alt="The stillroom" loading="lazy"></div></figure></div>
-        <div class="tunnel__layer" data-plate data-cap="Gossip at the gate" data-sub="Everyday life on the manor"><figure class="plate"><div><img src="assets/img/g-gossip.webp" alt="Gossip at the gate" loading="lazy"></div></figure></div>
-        <div class="tunnel__layer" data-plate data-cap="The moat house" data-sub="Dairy, bakery, brewhouse, stillroom"><figure class="plate"><div><img src="assets/img/moat-house.webp" alt="The Moat House" loading="lazy"></div></figure></div>
-        <div class="tunnel__layer" data-plate data-cap="In the garden" data-sub="Thirty acres of breathing space"><figure class="plate"><div><img src="assets/img/gardens-door.webp" alt="A garden doorway" loading="lazy"></div></figure></div>
-        <div class="tunnel__layer" data-plate data-cap="The dining room" data-sub="Armorial glass and Tudor portraits"><figure class="plate"><div><img src="assets/img/house-dining.webp" alt="The dining room" loading="lazy"></div></figure></div>
-        <div class="tunnel__layer" data-plate data-cap="Craft in the open" data-sub="Researched down to the stitching"><figure class="plate"><div><img src="assets/img/g-tudor4.webp" alt="Craft work outdoors" loading="lazy"></div></figure></div>
-        <div class="tunnel__layer" data-plate data-cap="The whole manor" data-sub="Gentry to the meanest of lesser sorts"><figure class="plate"><div><img src="assets/img/g-tudor8.webp" alt="The manor at work" loading="lazy"></div></figure></div>
+        <figure class="hung" data-hung style="--w:31vw;--drop:-4vh">
+          <div class="hung__frame"><img src="assets/img/house-dining.webp" alt="The dining room" loading="lazy"></div>
+          <figcaption class="hung__plate"><b>The dining room</b><span>Armorial glass and Tudor portraits</span></figcaption>
+        </figure>
+        <figure class="hung" data-hung style="--w:17vw;--drop:4vh">
+          <div class="hung__frame"><img src="assets/img/g-tudor1.webp" alt="The household" loading="lazy"></div>
+          <figcaption class="hung__plate"><b>The household</b><span>Researched down to the stitching</span></figcaption>
+        </figure>
+        <figure class="hung" data-hung style="--w:29vw;--drop:-6vh">
+          <div class="hung__frame"><img src="assets/img/g-kitchen.webp" alt="The great kitchen" loading="lazy"></div>
+          <figcaption class="hung__plate"><b>The great kitchen</b><span>Bread, pottage and woodsmoke, all day</span></figcaption>
+        </figure>
+        <figure class="hung" data-hung style="--w:24vw;--drop:3vh">
+          <div class="hung__frame"><img src="assets/img/gardens-door.webp" alt="Into the garden" loading="lazy"></div>
+          <figcaption class="hung__plate"><b>Into the garden</b><span>Thirty acres of breathing space</span></figcaption>
+        </figure>
+        <figure class="hung" data-hung style="--w:31vw;--drop:-3vh">
+          <div class="hung__frame"><img src="assets/img/g-gossip.webp" alt="Gossip at the gate" loading="lazy"></div>
+          <figcaption class="hung__plate"><b>Gossip at the gate</b><span>Everyday life on the manor</span></figcaption>
+        </figure>
+        <figure class="hung" data-hung style="--w:17vw;--drop:5vh">
+          <div class="hung__frame"><img src="assets/img/g-tudor6.webp" alt="A moment's rest" loading="lazy"></div>
+          <figcaption class="hung__plate"><b>A moment's rest</b><span>Between the hours of work</span></figcaption>
+        </figure>
+        <figure class="hung" data-hung style="--w:28vw;--drop:-5vh">
+          <div class="hung__frame"><img src="assets/img/moat-house.webp" alt="The Moat House" loading="lazy"></div>
+          <figcaption class="hung__plate"><b>The Moat House</b><span>Dairy, bakery, brewhouse, stillroom</span></figcaption>
+        </figure>
+        <figure class="hung" data-hung style="--w:24vw;--drop:2vh">
+          <div class="hung__frame"><img src="assets/img/g-herb.webp" alt="The stillroom" loading="lazy"></div>
+          <figcaption class="hung__plate"><b>The stillroom</b><span>Herbs, remedies and preserves</span></figcaption>
+        </figure>
+
+        <div class="gallery__end">
+          <p class="lead">And that is one wall of one house.</p>
+          <a class="btn btn--ghost" href="#visit">Come and see the rest</a>
+        </div>
 
       </div>
-      <div class="tunnel__hud" data-tunnel-hud>
-        <div class="tunnel__cap"><b data-tunnel-cap>The great kitchen</b><span data-tunnel-sub>Bread, pottage and woodsmoke, all day</span></div>
-        <div class="tunnel__count"><span data-tunnel-n>01</span><i><b data-tunnel-bar></b></i><span>08</span></div>
+      <div class="gallery__hud">
+        <span data-wall-n>01</span><i><b data-wall-bar></b></i><span>08</span>
       </div>
     </div>
   </section>
@@ -546,8 +578,6 @@
   <span>Open on event days<b>Book your visit</b></span>
   <a class="btn btn--light" href="#visit">Tickets</a>
 </div>
-
-<p class="proto" title="Design concept. Not affiliated with or endorsed by Kentwell Hall.">Concept prototype &middot; unofficial</p>
 
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
