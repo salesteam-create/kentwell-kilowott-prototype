@@ -654,6 +654,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .footer__bottom img { height: 28px; width: auto; opacity: .9; }
 .footer__social { display: flex; gap: 22px; }
 .footer__social a:hover { color: var(--paper); }
+.footer__credit {
+  margin: 24px 0 0; padding-top: 20px; border-top: 1px solid var(--line-dark);
+  font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--on-dark-mute);
+}
+.footer__credit a {
+  color: var(--on-dark-soft); border-bottom: 1px solid rgba(251, 248, 242, .28);
+  padding-bottom: 2px; transition: color .3s var(--ease), border-color .3s var(--ease);
+}
+.footer__credit a:hover { color: var(--paper); border-color: var(--paper); }
 .footer__bgword { position: absolute; left: -2vw; bottom: -6vw; z-index: 0; pointer-events: none; font-family: var(--display); font-size: 30vw; line-height: .7; color: rgba(251,248,242,.03); white-space: nowrap; }
 
 /* ---------- Mobile sticky CTA ---------- */
