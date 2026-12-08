@@ -101,3 +101,44 @@ so Jekyll will not interfere with the `assets` directory.
 
 Photography belongs to Kentwell Hall and was taken from their public website for this concept.
 Replace it with supplied originals before this page is shown to anyone outside the project.
+
+## Building the pages
+
+The site is generated from `src/` by a small zero-dependency Node script. Pages
+share one layout and one set of partials, so the header, nav and footer exist in
+exactly one place.
+
+```
+src/
+  layout.html          the page shell, with {{title}} {{body}} {{header}} ... tokens
+  partials/            header.html, footer.html, scripts.html, entry.html
+  pages/               one file per page: a JSON config block, then the body
+build.js               stitches them together and writes to the repo root
+```
+
+After editing anything under `src/`:
+
+```bash
+node build.js
+```
+
+The generated pages are written to the repo root and committed, so GitHub Pages
+serves them directly with no build step of its own. Commit both the `src/` change
+and the generated page.
+
+Each page begins with its config:
+
+```html
+<!--config
+{
+  "out": "whats-on.html",
+  "title": "What's On - Kentwell Hall",
+  "description": "...",
+  "nav": "whats-on"
+}
+-->
+```
+
+`nav` marks the matching header link as current. `entry: true` adds the opening
+veil animation, which only the homepage uses. The build fails loudly on malformed
+JSON, missing fields or unresolved tokens rather than writing a broken page.

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="assets/img/{{ogImage}}">
+<meta name="theme-color" content="#2A0A0A">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google Sans Flex: one variable family for the whole page, free and self-serving from Google Fonts,
+     so there is no Adobe kit to license or domain-restrict. Weight 100-1000 and width 75-125 give all the
+     hierarchy the page needs. The family has no italic face, which is deliberate: the page uses none. -->
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wdth,wght@75..125,100..1000&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.replace('no-js','js');</script>
+</head>
+
+<body{{bodyClass}}>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+{{entry}}
+{{header}}
+
+<main id="main">
+{{body}}
+</main>
+
+{{footer}}
+{{scripts}}
+</body>
+</html>
