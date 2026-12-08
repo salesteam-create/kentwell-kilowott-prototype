@@ -280,6 +280,46 @@
     });
   }
 
+  /* ---------- Event filters (What's On) ---------- */
+  function filters() {
+    var bar = document.querySelector('[data-filters]');
+    var grid = document.querySelector('[data-event-grid]');
+    if (!bar || !grid) return;
+
+    var buttons = Array.prototype.slice.call(bar.querySelectorAll('[data-filter]'));
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('[data-cat]'));
+    var count = bar.querySelector('[data-filter-count]');
+    var empty = document.querySelector('[data-filter-empty]');
+
+    function apply(key) {
+      var shown = 0;
+      cards.forEach(function (card) {
+        var match = key === 'all' || (' ' + card.dataset.cat + ' ').indexOf(' ' + key + ' ') > -1;
+        card.hidden = !match;
+        if (match) shown++;
+      });
+
+      buttons.forEach(function (b) {
+        var on = b.dataset.filter === key;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+
+      if (count) count.textContent = shown + (shown === 1 ? ' event' : ' events');
+      if (empty) empty.hidden = shown > 0;
+
+      // Hiding cards changes the page height, so anything pinned below needs
+      // its start and end positions recalculated.
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    }
+
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { apply(b.dataset.filter); });
+    });
+
+    apply('all');
+  }
+
   /* ---------- Float: drifting vignettes ---------- */
   function floatObjs() {
     var pin = document.querySelector('[data-float]');
@@ -493,6 +533,7 @@
     spotlight();
     wall();
     deck();
+    filters();
     ScrollTrigger.refresh();
   }
 
